@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PHOENIX Iframe + Payment</title>
+    <style>
+        body { margin: 0; }
+        #top-bar {
+            width: 100%;
+            height: 60px;
+            background: #111;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        #pellix-frame {
+            width: 100%;
+            height: 100vh;
+            border: none;
+            margin-top: 60px; /* push it below top bar */
+        }
+        a {
+            color: #0af;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="top-bar">
+        <a id="pay-link" href="#" target="_blank">Pay Now</a>
+    </div>
+
+    <iframe id="pellix-frame" src="https://pellix.xyz"></iframe>
+
+    <script>
+        const stripeLink = "https://buy.stripe.com/test_usa_link";
+        const russiaLink = "https://your-russia-payment-link.com";
+
+        fetch("https://ipapi.co/json/")
+            .then(res => res.json())
+            .then(data => {
+                const country = data.country;
+                document.getElementById("pay-link").href = (country === "RU") ? russiaLink : stripeLink;
+            })
+            .catch(err => {
+                document.getElementById("pay-link").href = stripeLink;
+            });
+    </script>
+
+</body>
+</html>
